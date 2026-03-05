@@ -1,0 +1,684 @@
+<html lang="en"><head><style>body {transition: opacity ease-in 0.2s; } 
+body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relative; } 
+</style>
+  <meta charset="UTF-8">
+  <title>Premium  Panels | XIAO EXE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+br
+    body {
+      background: linear-gradient(135deg, #000000 0%, #1144bb 100%);
+      color: #ca0d0d;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      position: relative;
+      z-index: 10;
+    }
+    /* Enhanced Header */
+    .header {
+      text-align: center;
+      margin-bottom: 60px;
+      position: relative;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #4f46e5, #06b6d4, transparent);
+      border-radius: 3px;
+    }
+    .header h1 {
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+      color: #000000;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      position: relative;
+      display: inline-block;
+    }
+    .header h1::before {
+      content: '⚡';
+      position: absolute;
+      left: -40px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2rem;
+      color: #ffd700;
+    }
+    .header h1::after {
+      content: '⚡';
+      position: absolute;
+      right: -40px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2rem;
+      color: #ffd700;
+    }
+    .header p {
+      font-size: 1.1rem;
+      color: #000000;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    .tagline {
+      color: #1b1d1f;
+      font-weight: 600;
+      margin-top: 5px;
+    }
+    /* Pricing Grid Layout */
+    .pricing-grid {
+      display: grid;
+      gap: 30px;
+    }
+    /* Mobile: 1 column */
+    @media (max-width: 600px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    /* Tablet: 2 columns */
+    @media (min-width: 601px) and (max-width: 1023px) {
+      .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    /* Desktop: 3 columns, 5th item center in 2nd row */
+    @media (min-width: 1024px) {
+      .pricing-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .pricing-grid > .card:nth-child(5) {
+        grid-column: 2;
+      }
+    }
+    /* Premium Card Design */
+    .card {
+      background: linear-gradient(145deg, #111827, #0d1422);
+      border-radius: 20px;
+      padding: 30px 25px;
+      border: 1px solid rgba(238, 14, 14, 0.05);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #4f46e5, #244047);
+    }
+    .card:hover {
+      transform: translateY(-12px);
+      border-color: #4f46e5;
+      box-shadow: 0 25px 50px rgba(250, 252, 255, 0.8);
+    }
+    .card.premium {
+      border: 2px solid rgba(79, 70, 229, 0.5);
+      transform: scale(1.03);
+    }
+    .card.premium::before {
+      height: 6px;
+      background: linear-gradient(90deg, #ffd700, #ffaa00);
+    }
+    .card.premium:hover {
+      border-color: #ffd700;
+      box-shadow: 0 25px 50px rgba(255, 215, 0, 0.2);
+    }
+    .card-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-title i {
+      color: #4f46e5;
+    }
+    .card.premium .card-title i {
+      color: #ffd700;
+    }
+    .card-subtitle {
+      font-size: 0.95rem;
+      color: #beb8c0;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    /* Enhanced Price Display */
+    .price-container {
+      background: rgba(30, 41, 59, 0.5);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .price-label {
+      font-size: 0.95rem;
+      color: #9ca3af;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .price-value {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #e4d4d4;
+      text-shadow: 0 0 10px rgba(165, 180, 252, 0.3);
+    }
+    .card.premium .price-value {
+      color: #ffd700;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    }
+    .divider {
+      border-top: 1px solid rgba(243, 245, 248, 0.7);
+      margin: 20px 0;
+    }
+    /* Features List - INCREASED SIZE */
+    .features {
+      list-style: none;
+      font-size: 1.1rem; /* Increased from 0.95rem */
+      color: #058ab3;
+      margin-bottom: 25px;
+    }
+    .features li {
+      margin-bottom: 15px; /* Increased from 12px */
+      display: flex;
+      align-items: flex-start;
+      gap: 12px; /* Increased from 10px */
+      line-height: 1.5;
+    }
+    .features li i {
+      color: #038c9e;
+      margin-top: 3px;
+      flex-shrink: 0;
+      font-size: 1.2rem; /* Increased icon size */
+    }
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      text-align: center;
+      padding: 14px 0;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #4f46e5, #00a3da);
+      color: rgb(39, 22, 22);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      gap: 10px;
+      letter-spacing: 0.5px;
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(243, 255, 255, 0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #4f46e5;
+      color: #fdf8f8;
+    }
+    .btn-outline:hover {
+      background: rgba(79, 70, 229, 0.1);
+      box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+    }
+    .card.premium .btn-outline {
+      border-color: #ffd700;
+      color: #ffd700;
+    }
+    .card.premium .btn-outline:hover {
+      background: rgba(255, 215, 0, 0.1);
+      box-shadow: 0 10px 20px rgba(255, 215, 0, 0.2);
+    }
+    /* Badge */
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 6px 15px;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #ffd700, #ffaa00);
+      color: #0f172a;
+      margin-bottom: 15px;
+      font-weight: 800;
+      box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+    }
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      .header h1 {
+        font-size: 2.5rem;
+      }
+      .header h1::before,
+      .header h1::after {
+        display: none;
+      }
+      .card {
+        padding: 25px 20px;
+      }
+      .features {
+        font-size: 1rem; /* Slightly smaller on mobile */
+      }
+      .features li i {
+        font-size: 1.1rem;
+      }
+    }
+    /* Floating Elements */
+    .floating-icon {
+      position: absolute;
+      font-size: 4rem;
+      opacity: 0.05;
+      z-index: -1;
+    }
+    .floating-icon:nth-child(1) {
+      top: 10%;
+      left: 5%;
+      color: #4f46e5;
+    }
+    .floating-icon:nth-child(2) {
+      bottom: 15%;
+      right: 7%;
+      color: #06b6d4;
+    }
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 60px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      color: #9ca3af;
+      font-size: 0.9rem;
+    }
+    .footer-icons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 15px;
+    }
+    .footer-icons i {
+      font-size: 1.2rem;
+      color: #9ca3af;
+      transition: color 0.3s ease;
+    }
+    .footer-icons i:hover {
+      color: #4f46e5;
+    }
+    /* Particle Canvas */
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+    /* RGB Title Animation */
+    .rgb-title {
+      background: linear-gradient(90deg, #ff0000, #00ff00, #00bfff, #ff0000);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rgbFlow 3s linear infinite;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+    }
+    @keyframes rgbFlow {
+      0% {
+        background-position: 0% 50%;
+      }
+      100% {
+        background-position: 300% 50%;
+      }
+    }
+    /* Contact Popup */
+    #contactPopup {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      backdrop-filter: blur(5px);
+    }
+    .popup-content {
+      background: linear-gradient(145deg, #1f2937, #111827);
+      padding: 30px;
+      border-radius: 16px;
+      width: 320px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+    .popup-content h3 {
+      color: #a51111;
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+    }
+    .contact-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 15px;
+      padding: 14px;
+      border-radius: 10px;
+      color: rgb(14, 11, 11);
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.2s ease;
+    }
+    .contact-btn:hover {
+      transform: translateY(-3px);
+    }
+    .whatsapp-btn {
+      background: #25D366;
+    }
+    .discord-btn {
+      background: #5865F2;
+    }
+    .close-btn {
+      margin-top: 15px;
+      width: 100%;
+      padding: 12px;
+      background: #36455c;
+      color: #ac1919;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+    .close-btn:hover {
+      background: #000000;
+    }
+  </style>
+</head>
+<body>
+  <!-- Particle Background -->
+  <canvas id="particle-canvas" width="811" height="599"></canvas>
+  
+  <!-- Floating Icons -->
+  <i class="fas fa-gamepad floating-icon"></i>
+  <i class="fas fa-code floating-icon"></i>
+  
+  <!-- Contact Popup -->
+  <div id="contactPopup" style="display: none;">
+    <div class="popup-content">
+      <h3>Choose contact method</h3>
+      <!-- WhatsApp -->
+      <a href="https://wa.me/message/L46PEA25DRDKE1" class="contact-btn whatsapp-btn">
+        <i class="fab fa-whatsapp"></i>
+        Message on WhatsApp
+      </a>
+      <!-- Discord -->
+      <a href="https://discord.gg/PAsBCMH3vt" class="contact-btn discord-btn">
+        <i class="fab fa-discord"></i>
+        Open Discord
+      </a>
+      <button onclick="closePopup()" class="close-btn">
+        Cancel
+      </button>
+    </div>
+  </div>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1 class="rgb-title">XIAO EXE</h1>
+      <p> All Are 101% Main Id Safe . Only For Pc </p>
+    </div>
+    <!-- Pricing Cards -->
+    <div class="pricing-grid">
+      <!-- Plan 1: Aimbot Location -->
+      <div class="card" style="z-index: 10;">
+        <div class="card-title">
+          <i class="fas fa-crosshairs"></i>
+          Aimbot Location
+        </div>
+        <div class="card-subtitle">Headshot/Location</div>
+        <div class="price-container">
+          <div class="price-row">
+            <span class="price-label">
+              <i class="fas fa-infinity"></i> 1 month
+            </span>
+            <span class="price-value">$3 / 300tk</span>
+          </div>
+          <div class="price-row">
+            <span class="price-label">
+              <i class="fas fa-sync-alt"></i> Per 1 ob Update
+            </span>
+            <span class="price-value">$6 / 600tk</span>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <ul class="features">
+          <li><i class="fas fa-check-circle"></i> ✔ 85%-90% Head Rate</li>
+          <li><i class="fas fa-check-circle"></i> ✔ Enemy Location</li>
+          <li><i class="fas fa-check-circle"></i> ✔ Key Bind System</li>
+        </ul>
+        <button onclick="openPopup()" class="btn btn-outline">
+          <i class="fas fa-shopping-cart"></i> Choose Plan
+        </button>
+      </div>
+      <!-- Plan 2: Premium Panel (Most Popular) -->
+      <div class="card premium" style="z-index: 10;">
+        <div class="badge">Most Popular</div>
+        <div class="card-title">
+          <i class="fas fa-crown"></i>
+          Premium Panel
+        </div>
+        <div class="card-subtitle">For All Function</div>
+        <div class="price-container">
+          <div class="price-row">
+            <span class="price-label">
+              <i class="fas fa-infinity"></i> 1 month
+            </span>
+            <span class="price-value">$5 / 500tk</span>
+          </div>
+          <div class="price-row">
+            <span class="price-label">
+              <i class="fas fa-sync-alt"></i> Per 1 ob Update
+            </span>
+            <span class="price-value">$10 / 1000tk</span>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <ul class="features">
+          <li><i class="fas fa-check-circle"></i> ✔ Headshot</li>
+          <li><i class="fas fa-check-circle"></i> ✔ Sniper Function</li>
+          <li><i class="fas fa-check-circle"></i> ✔ Location</li>
+        </ul>
+        <button onclick="openPopup()" class="btn btn-outline">
+          <i class="fas fa-bolt"></i> Get Premium
+        </button>
+      </div>
+      <!-- Plan 3: Sniper Panel -->
+      <div class="card" style="z-index: 10;">
+        <div class="card-title">
+          <i class="fas fa-bullseye"></i>
+          Sniper Panel
+        </div>
+        <div class="card-subtitle">Only Sniper Function</div>
+        <div class="price-container">
+          <div class="price-row">
+            <span class="price-label">
+              <i class="fas fa-infinity"></i> 1 month
+            </span>
+            <span class="price-value">$4 / 400</span>
+          </div>
+          <div class="price-row">
+            <span class="price-label">
+              <i class="fas fa-sync-alt"></i> Per 1 Ob Update
+            </span>
+            <span class="price-value">$9 / 900tk</span>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <ul class="features">
+          <li><i class="fas fa-check-circle"></i> ✔ Sniper Scope</li>
+          <li><i class="fas fa-check-circle"></i> ✔ Sniper Switch</li>
+          <li><i class="fas fa-check-circle"></i> ✔ LocationMenu</li>
+        </ul>
+        <button onclick="openPopup()" class="btn btn-outline">
+          <i class="fas fa-shopping-cart"></i> Choose Plan
+        </button>
+      </div>
+    <!-- Footer -->
+    <div class="footer">
+    <p>© 2023 XIAO EXE Gaming Panels. All rights reserved.</p>
+    <p>Professional Tools for Professional Gamers</p>
+      <div class="footer-icons">
+        <i class="fab fa-windows"></i>
+        <i class="fas fa-desktop"></i>
+        <i class="fas fa-shield-alt"></i>
+        <i class="fas fa-tools"></i>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Popup Functions
+    function openPopup() {
+      document.getElementById("contactPopup").style.display = "flex";
+    }
+    function closePopup() {
+      document.getElementById("contactPopup").style.display = "none";
+    }
+    // Close popup when clicking outside
+    document.getElementById("contactPopup").addEventListener("click", function(e) {
+      if (e.target === this) {
+        closePopup();
+      }
+    });
+    // Enhanced Particle Background
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const particleCount = 120;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas()
+    function createParticles() {
+      particles = [];
+      const colors = ['#4f46e5', '#06b6d4', '#a5b4fc', '#10b981'];
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 3 + 1,
+          vx: (Math.random() - 0.5) * 0.8,
+          vy: (Math.random() - 0.5) * 0.8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          glow: Math.random() > 0.5
+        });
+      }
+    }
+    function drawParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Draw connecting lines first
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const p1 = particles[i];
+          const p2 = particles[j];
+          const dx = p1.x - p2.x;
+          const dy = p1.y - p2.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 150) {
+            const opacity = 1 - (dist / 150);
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(148, 163, 184, ${opacity * 0.15})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      // Draw particles
+      for (let p of particles) {
+        // Glow effect
+        if (p.glow) {
+          const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3);
+          gradient.addColorStop(0, `${p.color}40`);
+          gradient.addColorStop(1, 'transparent');
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2);
+          ctx.fillStyle = gradient;
+          ctx.fill();
+        }
+        // Particle
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      }
+    }
+    function updateParticles() {
+      for (let p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        // Bounce off edges
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+        // Keep within bounds
+        p.x = Math.max(0, Math.min(canvas.width, p.x));
+        p.y = Math.max(0, Math.min(canvas.height, p.y));
+      }
+    }
+    function animate() {
+      updateParticles();
+      drawParticles();
+      requestAnimationFrame(animate);
+    }
+    createParticles();
+    animate();
+    // Add hover effect to cards
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('mouseenter', function() {
+        this.style.zIndex = '100';
+      });
+      card.addEventListener('mouseleave', function() {
+        this.style.zIndex = '10';
+      });
+    });
+  </script>
+<veepn-lock-screen><style>@font-face{font-family:FigtreeVF;src:url(chrome-extension://majdfhpaihoncoakbjgbdhglocklcgno/fonts/FigtreeVF.woff2) format("woff2 supports variations"),url(chrome-extension://majdfhpaihoncoakbjgbdhglocklcgno/fonts/FigtreeVF.woff2) format("woff2-variations");font-weight:100 1000;font-display:swap}</style></veepn-lock-screen></body></html>
